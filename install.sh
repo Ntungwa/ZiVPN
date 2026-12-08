@@ -172,7 +172,8 @@ print_task "Building badvpn-udpgw"
 cd /tmp/badvpn
 mkdir -p build
 cd build
-cmake .. -DBUILD_NOTHING_BY_DEFAULT=1 -DBUILD_UDPGW=1 &>>"$LOG_FILE" || print_fail "CMake configuration"
+# PATCHED: Added -DCMAKE_POLICY_VERSION_MINIMUM=3.5 for Ubuntu 26.04 (CMake 4) compatibility
+cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_NOTHING_BY_DEFAULT=1 -DBUILD_UDPGW=1 &>>"$LOG_FILE" || print_fail "CMake configuration"
 make -j$(nproc) &>>"$LOG_FILE" || print_fail "Make build"
 cp udpgw/badvpn-udpgw /usr/local/bin/ &>>"$LOG_FILE" || print_fail "Installing binary"
 chmod +x /usr/local/bin/badvpn-udpgw
